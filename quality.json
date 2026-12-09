@@ -97,6 +97,34 @@
       ]
     },
     {
+      "name": "本周节目连续统计",
+      "paths": [
+        "app/weekly.py",
+        "app/schema.py",
+        "app/service.py",
+        "app/protocol.py",
+        "app/cli.py",
+        "app/cli_args.py",
+        "docs/http.md",
+        "docs/releases.md",
+        "README.md"
+      ],
+      "tests": [
+        "tests/test_weekly.py::WeekWindowTests.test_monday_based_iso_week",
+        "tests/test_weekly.py::WeekWindowTests.test_week_id_and_in_week_date_normalize_to_monday",
+        "tests/test_weekly.py::WeekWindowTests.test_invalid_week_is_structured_error",
+        "tests/test_weekly.py::WeeklyStatsTests.test_weekly_accumulates_across_neutral_republish",
+        "tests/test_weekly.py::WeeklyStatsTests.test_withdrawn_program_exits_but_playlist_others_continue",
+        "tests/test_weekly.py::WeeklyStatsTests.test_week_window_keeps_pre_launch_exposure_and_late_feedback",
+        "tests/test_weekly.py::WeeklyStatsTests.test_duplicate_feedback_concurrent_with_publish_counts_once",
+        "tests/test_weekly.py::WeeklyStatsTests.test_failed_publish_or_ingest_leaves_weekly_numbers_unchanged",
+        "tests/test_weekly.py::WeeklyStatsTests.test_weekly_read_at_scale_is_within_latency_budget",
+        "tests/test_weekly.py::WeeklyHttpTests.test_weekly_endpoint_auth_aliases_and_validation",
+        "tests/test_weekly.py::WeeklyCliTests.test_cli_weekly_default_role_is_publisher",
+        "tests/test_weekly.py::WeeklyCliTests.test_cli_weekly_requires_audit_role"
+      ]
+    },
+    {
       "name": "领域检索与履约",
       "paths": [
         "app/service.py",

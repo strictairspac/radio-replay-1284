@@ -79,3 +79,13 @@ def measurements(db, generation):
     parent = release["parent"]
     previous = _summarize(db, releases.get_release(db, parent)) if parent is not None else None
     return {**current, "previous": previous, "delta": _delta(current, previous) if previous is not None else None}
+
+
+def weekly_measurements(db, **kwargs):
+    """本周按节目身份跨代次连续累计（实现见 app.weekly）。"""
+    from app import weekly
+    return weekly.summary(db, **kwargs)
+
+
+def weekly_summary(db, **kwargs):
+    return weekly_measurements(db, **kwargs)

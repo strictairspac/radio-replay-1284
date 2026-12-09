@@ -55,6 +55,11 @@ def dispatch_get(service, actor, path, query):
         return {"events": service.events(actor, query_integer(query, "after", 0))}
     if path == "/v1/measurements":
         return service.measurements(actor, query_integer(query, "generation"))
+    if path in ("/v1/weekly", "/v1/weekly-stats", "/v1/weekly_stats",
+                "/v1/weekly-report", "/v1/weekly_report"):
+        return service.weekly(actor, week=query.get("week") or None,
+                              week_start=query.get("week_start") or query.get("weekStart") or None,
+                              date=query.get("date") or None)
     raise Missing("No such endpoint")
 
 

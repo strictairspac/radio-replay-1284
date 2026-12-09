@@ -30,6 +30,17 @@ def parser():
     responses.add_argument("input")
     metrics = commands.add_parser("measurements", help="Read indicators for a released version")
     metrics.add_argument("generation", type=int)
+
+    def add_weekly_args(parser):
+        parser.add_argument("--week", help="ISO week id, e.g. 2026-W50 (defaults to the current UTC week)")
+        parser.add_argument("--week-start", dest="week_start",
+                            help="Any date inside the target week as YYYY-MM-DD; normalized to Monday")
+        parser.add_argument("--date", help="Alias of --week-start")
+
+    weekly = commands.add_parser("weekly", help="Read continuous per-program statistics for a week")
+    add_weekly_args(weekly)
+    weekly_alias = commands.add_parser("weekly-stats", help="Alias of the weekly command")
+    add_weekly_args(weekly_alias)
     changes = commands.add_parser("deltas", help="Page through staged change metadata")
     changes.add_argument("--after", type=int, default=0)
     changes.add_argument("--ceiling", type=int)

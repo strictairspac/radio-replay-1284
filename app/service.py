@@ -1,4 +1,4 @@
-from app import deltas, feedback, inventory, journal, observability, policies, release_checks, releases
+from app import deltas, feedback, inventory, journal, observability, policies, release_checks, releases, weekly
 from app.access import Actor
 from app.db import Store
 from app.domain.contracts import COMMANDS, DEMOS, OTHER_POLICY, POLICY, PROFILE, RECORDS
@@ -70,6 +70,21 @@ class CatalogService:
         actor.require("audit")
         with self.store.transaction() as db:
             return observability.measurements(db, generation)
+
+    def weekly(self, actor, week=None, week_start=None, date=None):
+        """本周按节目身份跨代次连续累计的收听统计（值班台周报表）。"""
+        actor.require("audit")
+        with self.store.transaction() as db:
+            return weekly.summary(db, week=week, week_start=week_start, date=date)
+
+    def weekly_stats(self, actor, week=None, week_start=None, date=None):
+        return self.weekly(actor, week=week, week_start=week_start, date=date)
+
+    def weekly_report(self, actor, week=None, week_start=None, date=None):
+        return self.weekly(actor, week=week, week_start=week_start, date=date)
+
+    def weekly_measurements(self, actor, week=None, week_start=None, date=None):
+        return self.weekly(actor, week=week, week_start=week_start, date=date)
 
     def add_feedback(self, actor, payload):
         actor.require("feedback")

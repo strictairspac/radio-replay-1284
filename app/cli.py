@@ -51,6 +51,10 @@ def command_handler(args, service, actor):
         return {"events": service.events(actor, args.after)}
     if command == "measurements":
         return service.measurements(actor, args.generation)
+    if command in {"weekly", "weekly-stats"}:
+        return service.weekly(actor, week=getattr(args, "week", None),
+                              week_start=getattr(args, "week_start", None),
+                              date=getattr(args, "date", None))
     body = input_file(args.input)
     if command == "search":
         return service.search(actor, body, args.observe)
